@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İngilizce Cümle Avcıları: Cümle Treni</title>
+<meta name="description" content="Renkli blokları doğru sırada birleştir, İngilizce cümleni kur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#1d2b3a;--mut:#566676;--line:#cfd9e4;--s:#2b7bbd;--v:#c8382e;--o:#2a9d5c;--t:#f2c12e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222e;--ink:#e9eff5;--mut:#9db0c1;--line:#2b3b4b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:0 0 14px;font-weight:600}
+.lead{max-width:60ch;color:var(--mut);margin:0 0 24px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.panel+.panel{margin-top:22px}
+:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.s{--c:var(--s);--tx:#fff}.v{--c:var(--v);--tx:#fff}.o{--c:var(--o);--tx:#fff}.t{--c:var(--t);--tx:#2b2300}
+.train{display:flex;align-items:stretch;margin:6px 0 10px;padding-bottom:16px}
+.hook{flex:0 0 20px;align-self:center;height:8px;background:var(--ink);opacity:.55;border-radius:4px}
+.slot{position:relative;flex:1;min-height:112px;border:3px dashed var(--c);border-radius:14px;background:transparent;color:var(--ink);font:inherit;padding:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.slot::after{content:"";position:absolute;left:14%;right:14%;bottom:-14px;height:12px;background:radial-gradient(circle at 50% 50%,var(--ink) 5px,transparent 6px) 0 0/33.33% 12px repeat-x}
+.slot.fit{border-style:solid;background:color-mix(in srgb,var(--c) 20%,transparent)}
+.lab{font-size:15px;color:var(--mut)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.blk{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:var(--tx);border:0;border-radius:12px;padding:8px 10px;font:inherit;font-weight:600;line-height:1.15;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.28);cursor:grab}
+.blk small{display:block;font-weight:400;font-size:13px;opacity:.92}
+.blk.used{opacity:.35}
+.blk.sel{outline:3px solid var(--ink);outline-offset:2px}
+.slot .blk{cursor:pointer}
+.sk,.kn{width:12px;height:12px;flex:none}
+.sk{background:rgba(0,0,0,.3)}.kn{background:rgba(255,255,255,.9)}
+.g1{border-radius:50%}.g2{clip-path:polygon(50% 0,100% 100%,0 100%)}.g3{border-radius:2px}
+.sent{font-size:clamp(24px,4vw,34px);font-weight:600;margin:0 0 6px;min-height:1.3em}
+.tr{color:var(--mut);margin:0 0 6px}
+#msg{margin:6px 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar button{font:inherit;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.bar button:hover:not(:disabled){border-color:var(--ink)}
+.bar button:disabled{opacity:.45;cursor:default}
+#cnt{margin-left:auto;color:var(--mut)}
+.pool{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col h3{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--c);color:var(--tx);font-size:16px;font-weight:600}
+.col .blk{display:flex;width:100%;margin-bottom:10px}
+ol{margin:0;padding-left:22px}
+footer{margin-top:22px;color:var(--mut);font-size:15px}
+@media(max-width:760px){.train{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}.hook{display:none}.pool{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>İngilizce Cümle Avcıları</h1>
+<p class="lead">Her renk cümlenin bir parçası: mavi özne, kırmızı fiil, yeşil nesne, sarı zaman. Parçalar yalnızca doğru sırada kilitlenir. Cümle Treni’ni kur ve İngilizce kelime sırasını yakala.</p>
+
+<section class="panel">
+<h2>Cümle Treni</h2>
+<div class="train">
+<button class="slot s" data-k="s" type="button"><span class="lab">Lokomotif: özne</span></button><i class="hook"></i>
+<button class="slot v" data-k="v" type="button"><span class="lab">1. vagon: fiil</span></button><i class="hook"></i>
+<button class="slot o" data-k="o" type="button"><span class="lab">2. vagon: nesne / yer</span></button><i class="hook"></i>
+<button class="slot t" data-k="t" type="button"><span class="lab">3. vagon: zaman</span></button>
+</div>
+<div aria-live="polite">
+<p id="sent" class="sent"></p>
+<p id="tr" class="tr"></p>
+<p id="msg"></p>
+</div>
+<div class="bar">
+<button id="say" type="button" disabled>Cümleyi dinle</button>
+<button id="ex" type="button">Örnek cümle</button>
+<button id="clr" type="button">Temizle</button>
+<button id="mix" type="button">Blokları karıştır</button>
+<span id="cnt">Kurulan cümle: 0</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>Blok havuzu</h2>
+<div class="pool" id="pool"></div>
+</section>
+
+<section class="panel">
+<h2>Nasıl oynanır?</h2>
+<ol>
+<li>Bir parçaya dokun ya da sürükle. Vagonlar, parçanın oturacağı yeri vurgular.</li>
+<li>Şekli uyan vagona bırak: mavi lokomotife, kırmızı 1. vagona, yeşil 2. vagona, sarı 3. vagona kilitlenir.</li>
+<li>Dört vagon dolunca cümleni oku, dinle ve Türkçesiyle karşılaştır.</li>
+</ol>
+</section>
+<footer>TÜBİTAK 4006 Bilim Fuarı projesi “İngilizce Cümle Avcıları”nın dijital eşi. Asıl materyal atık ahşap ve mukavvadan üretilen fiziksel bloklardır.</footer>
+</main>
+
+<script>
+const R=[
+["I","Ben","play","oynarım","football","futbol","every day","her gün","Ben her gün futbol oynarım."],
+["You","Sen / Siz","watch","izlersin","a movie","bir film","tonight","bu gece","Sen bu gece bir film izlersin."],
+["We","Biz","visit","ziyaret ederiz","our teacher","öğretmenimizi","at weekends","hafta sonları","Biz hafta sonları öğretmenimizi ziyaret ederiz."],
+["They","Onlar","clean","temizlerler","the classroom","sınıfı","after school","okuldan sonra","Onlar okuldan sonra sınıfı temizlerler."],
+["My friend","Arkadaşım","reads","okur","a book","bir kitap","every night","her gece","Arkadaşım her gece bir kitap okur."],
+["The students","Öğrenciler","drink","içerler","milk","süt","in the morning","sabahleyin","Öğrenciler sabahleyin süt içerler."],
+["Our family","Ailemiz","eats","yer","dinner","akşam yemeği","at 7 o’clock","saat 7’de","Ailemiz saat 7’de akşam yemeği yer."],
+["He / She","O","likes","sever","English lessons","İngilizce derslerini","very much","çok fazla","O İngilizce derslerini çok sever."]];
+const K=["s","v","o","t"],COL={s:0,v:2,o:4,t:6},
+NAME={s:"Özne",v:"Fiil",o:"Nesne / Yer",t:"Zaman"},CN={s:"Mavi",v:"Kırmızı",o:"Yeşil",t:"Sarı"},
+SH={s:[0,1],v:[1,2],o:[2,3],t:[3,0]},P3=[4,6,7];
+let slot={s:null,v:null,o:null,t:null},sel=null,order={},found=new Set(),manual=true;
+const $=q=>document.querySelector(q);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=()=>K.forEach(k=>order[k]=shuf(R.map((_,i)=>i)));
+const en=(k,i)=>R[i][COL[k]],tr=(k,i)=>R[i][COL[k]+1];
+const note=t=>$("#msg").textContent=t;
+
+function blk(k,i,tag){
+  const e=document.createElement(tag),[a,b]=SH[k];
+  e.className="blk "+k;
+  e.innerHTML=(a?`<i class="sk g${a}"></i>`:"")+`<span>${en(k,i)}<small>${tr(k,i)}</small></span>`+(b?`<i class="kn g${b}"></i>`:"");
+  return e;
+}
+function drawPool(){
+  const p=$("#pool");p.innerHTML="";
+  K.forEach(k=>{
+    const c=document.createElement("div");c.className="col "+k;
+    c.innerHTML=`<h3>${CN[k]} blok: ${NAME[k]}</h3>`;
+    order[k].forEach(i=>{
+      const b=blk(k,i,"button");b.type="button";b.draggable=true;b.dataset.k=k;b.dataset.i=i;
+      if(slot[k]===i)b.classList.add("used");
+      if(sel&&sel.k===k&&sel.i===i)b.classList.add("sel");
+      c.append(b);
+    });
+    p.append(c);
+  });
+}
+function drawBoard(){
+  K.forEach(k=>{
+    const s=$(`.slot[data-k=${k}]`);
+    s.classList.toggle("fit",!!sel&&sel.k===k);
+    s.querySelectorAll(".blk").forEach(x=>x.remove());
+    if(slot[k]!==null)s.append(blk(k,slot[k],"span"));
+    s.querySelector(".lab").hidden=slot[k]!==null;
+  });
+}
+function evaluate(){
+  const full=K.every(k=>slot[k]!==null);
+  $("#say").disabled=!full;$("#tr").textContent="";
+  if(!full){
+    $("#sent").textContent=K.map(k=>slot[k]===null?"…":en(k,slot[k])).join(" ");
+    note(sel?"Şimdi renkli şekli tutan vagona dokun ya da parçayı o vagona sürükle.":"Bir parçaya dokun ya da sürükle, sonra uyan vagona bırak.");
+    return;
+  }
+  const w=K.map(k=>en(k,slot[k])),t=w.join(" ")+".";
+  const sp=P3.includes(slot.s),vp=P3.includes(slot.v),ok=sp===vp,same=K.every(k=>slot[k]===slot.s);
+  $("#sent").textContent=t;
+  if(!ok){
+    note(sp?`“${w[0]}” ile fiilin sonuna -s gelir. Kırmızı bloklardan -s’li olanı dene.`:`“${w[0]}” ile fiil -s almaz. Kırmızı bloklardan -s’siz olanı dene.`);
+    return;
+  }
+  if(manual){found.add(t);$("#cnt").textContent="Kurulan cümle: "+found.size}
+  if(same){
+    note("Harika! Müfredattaki cümleyi kurdun.");
+    $("#tr").textContent="Türkçesi: "+R[slot.s][8]+" Fiil Türkçede sonda, İngilizcede ikinci sırada.";
+  }else note("Kurala uygun bir cümle! Anlamı biraz tuhaf olabilir. Sence mantıklı mı?");
+}
+function draw(){drawPool();drawBoard();evaluate()}
+function place(k,i,to){
+  if(k!==to){
+    const s=$(`.slot[data-k=${to}]`);
+    s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");
+    note(`Bu parça buraya oturmaz: ${CN[k]} parça ${NAME[k].toLowerCase()}, bu vagon ise ${NAME[to].toLowerCase()} parçası bekliyor.`);
+    return;
+  }
+  slot[k]=i;sel=null;manual=true;draw();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#pool .blk"),s=e.target.closest(".slot");
+  if(b){const k=b.dataset.k,i=+b.dataset.i;sel=sel&&sel.k===k&&sel.i===i?null:{k,i};draw();return}
+  if(s){const k=s.dataset.k;if(sel)place(sel.k,sel.i,k);else if(slot[k]!==null){slot[k]=null;draw()}}
+});
+document.addEventListener("dragstart",e=>{const b=e.target.closest("#pool .blk");if(b)e.dataTransfer.setData("text/plain",b.dataset.k+b.dataset.i)});
+document.addEventListener("dragover",e=>{if(e.target.closest(".slot"))e.preventDefault()});
+document.addEventListener("drop",e=>{
+  const s=e.target.closest(".slot");if(!s)return;
+  e.preventDefault();const d=e.dataTransfer.getData("text/plain");
+  if(d)place(d[0],+d.slice(1),s.dataset.k);
+});
+$("#clr").onclick=()=>{slot={s:null,v:null,o:null,t:null};sel=null;manual=true;draw()};
+$("#mix").onclick=()=>{mix();draw()};
+$("#ex").onclick=()=>{const i=Math.floor(Math.random()*R.length);K.forEach(k=>slot[k]=i);sel=null;manual=false;draw()};
+$("#say").onclick=()=>{
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance($("#sent").textContent);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);
+};
+mix();draw();
+</script>
+</body>
+</html>
